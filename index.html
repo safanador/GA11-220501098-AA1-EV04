@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GA11-220501098-AA1-EV04 - Bitácora de Procesos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        /* PORTADA */
+        .portada {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portada::before {
+            content: '📓';
+            position: absolute;
+            font-size: 400px;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .portada-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .portada h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            animation: fadeInDown 1s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .portada .icon-bitacora {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .portada .subtitulo {
+            font-size: 1.6em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .portada .codigo {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px auto;
+            max-width: 700px;
+            font-weight: bold;
+            font-size: 1.2em;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .portada .info {
+            font-size: 1.2em;
+            margin: 12px 0;
+            opacity: 0.95;
+        }
+        
+        .portada .formato {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px auto;
+            max-width: 500px;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* CONTENIDO */
+        .content {
+            padding: 60px 50px;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        h2 {
+            color: #0f2027;
+            font-size: 2.3em;
+            margin-bottom: 25px;
+            border-left: 6px solid #2c5364;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        h3 {
+            color: #203a43;
+            font-size: 1.7em;
+            margin: 35px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #e0e0e0;
+        }
+        
+        p {
+            text-align: justify;
+            margin-bottom: 18px;
+            color: #333;
+            font-size: 1.05em;
+        }
+        
+        /* ENTRADAS DE BITÁCORA */
+        .bitacora-entry {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-left: 6px solid #2c5364;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .bitacora-entry:hover {
+            transform: translateX(5px);
+        }
+        
+        .bitacora-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .bitacora-numero {
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .bitacora-fecha {
+            color: #0f2027;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .bitacora-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 8px;
+        }
+        
+        .bitacora-meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .bitacora-meta-label {
+            font-weight: bold;
+            color: #0f2027;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        
+        .bitacora-meta-value {
+            color: #333;
+        }
+        
+        .bitacora-contenido h4 {
+            color: #203a43;
+            margin: 20px 0 10px 0;
+            font-size: 1.2em;
+        }
+        
+        .bitacora-lista {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+        
+        .bitacora-lista li {
+            margin-bottom: 10px;
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        .observaciones-box {
+            background: rgba(255, 255, 255, 0.7);
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        
+        .observaciones-box h4 {
+            color: #f57c00;
+            margin-bottom: 10px;
+        }
+        
+        .obstaculos-box {
+            background: rgba(255, 235, 238, 0.7);
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        
+        .obstaculos-box h4 {
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+        
+        .logros-box {
+            background: rgba(232, 245, 233, 0.7);
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        
+        .logros-box h4 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .status-badge {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            display: inline-block;
+        }
+        
+        .status-completado {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-proceso {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-planificado {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        /* TABLA DE RESUMEN */
+        .tabla-resumen {
+            overflow-x: auto;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+        
+        td {
+            padding: 15px 18px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background: #f5f7fa;
+        }
+        
+        /* ESTADÍSTICAS */
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .estadistica-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .estadistica-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .estadistica-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .estadistica-valor {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .estadistica-label {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .conclusiones-list {
+            background: #f8f9fa;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        
+        .conclusiones-list ol {
+            margin-left: 20px;
+        }
+        
+        .conclusiones-list li {
+            margin-bottom: 20px;
+            padding-left: 10px;
+            color: #333;
+            line-height: 1.8;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 6px solid #f57c00;
+        }
+        
+        .footer {
+            background: #0f2027;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        @media print {
+            .portada {
+                page-break-after: always;
+            }
+            .bitacora-entry {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .portada h1 {
+                font-size: 2em;
+            }
+            .content {
+                padding: 30px 20px;
+            }
+            h2 {
+                font-size: 1.7em;
+            }
+            .bitacora-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PORTADA -->
+        <div class="portada">
+            <div class="portada-content">
+                <div class="icon-bitacora">📓</div>
+                <h1>Bitácora de Procesos Documentados</h1>
+                <p class="subtitulo">Registro de Avances y Resultados del Proyecto</p>
+                <div class="codigo">GA11-220501098-AA1-EV04</div>
+                <div class="formato">Formato: GFPI-F-135 V01</div>
+                <div class="info"><strong>👨‍💻 Aprendiz:</strong> Sergio Afanador Bayona</div>
+                <div class="info"><strong>💻 Programa:</strong> Análisis y Desarrollo de Software</div>
+                <div class="info"><strong>🎓 Ficha:</strong> 2885494</div>
+                <div class="info"><strong>📅 Período:</strong> Noviembre 2025</div>
+                <div class="info"><strong>🎯 Proyecto:</strong> Sistema de Gestión de Inventarios Web</div>
+            </div>
+        </div>
+
+        <!-- CONTENIDO -->
+        <div class="content">
+            <!-- INTRODUCCIÓN -->
+            <div class="section">
+                <h2>Introducción</h2>
+                <p>
+                    La bitácora de procesos constituye una herramienta fundamental en el desarrollo de software de calidad, permitiendo el registro sistemático y detallado de todas las actividades, decisiones, avances y obstáculos que se presentan durante el ciclo de vida del proyecto. Este documento representa un instrumento de seguimiento que facilita la trazabilidad, la mejora continua y el aprendizaje organizacional.
+                </p>
+                <p>
+                    El presente documento registra de manera cronológica y exhaustiva el desarrollo del proyecto "Sistema de Gestión de Inventarios Web", desde su fase de planificación hasta su implementación. Cada entrada de la bitácora documenta no solo los logros y avances técnicos, sino también las lecciones aprendidas, los desafíos enfrentados y las decisiones de diseño que han moldeado la arquitectura final del sistema.
+                </p>
+                <p>
+                    Esta bitácora sigue el formato GFPI-F-135 V01 establecido por el SENA y está alineada con las buenas prácticas de calidad de software reconocidas en marcos de trabajo como CMMI, ISO/IEC 25010 y metodologías ágiles. El registro detallado de información técnica, observaciones cualitativas y métricas cuantitativas permitirá realizar análisis retrospectivos que contribuyan al mejoramiento continuo de los procesos de desarrollo.
+                </p>
+                
+                <div class="highlight-box">
+                    <h4>🎯 Propósito de esta Bitácora</h4>
+                    <p>Documentar de forma sistemática el proceso de desarrollo del Sistema de Gestión de Inventarios Web, registrando avances técnicos, decisiones de arquitectura, pruebas realizadas, obstáculos superados y lecciones aprendidas para facilitar el control de calidad, la mejora continua y la transferencia de conocimiento.</p>
+                </div>
+            </div>
+
+            <!-- INFORMACIÓN DEL PROYECTO -->
+            <div class="section">
+                <h2>Información General del Proyecto</h2>
+                
+                <div class="bitacora-meta" style="background: white; box-shadow: 0 3px 15px rgba(0,0,0,0.1);">
+                    <div class="bitacora-meta-item">
+                        <span class="bitacora-meta-label">🎯 Nombre del Proyecto</span>
+                        <span class="bitacora-meta-value">Sistema de Gestión de Inventarios Web</span>
+                    </div>
+                    <div class="bitacora-meta-item">
+                        <span class="bitacora-meta-label">👥 Responsable</span>
+                        <span class="bitacora-meta-value">Sergio Afanador Bayona</span>
+                    </div>
+                    <div class="bitacora-meta-item">
+                        <span class="bitacora-meta-label">📅 Fecha de Inicio</span>
+                        <span class="bitacora-meta-value">01 de Noviembre, 2025</span>
+                    </div>
+                    <div class="bitacora-meta-item">
+                        <span class="bitacora-meta-label">📅 Fecha Estimada de Finalización</span>
+                        <span class="bitacora-meta-value">30 de Noviembre, 2025</span>
+                    </div>
+                    <div class="bitacora-meta-item">
+                        <span class="bitacora-meta-label">💻 Tecnologías Principales</span>
+                        <span class="bitacora-meta-value">Java, Spring Boot, React, PostgreSQL</span>
+                    </div>
+                    <div class="bitacora-meta-item">
+                        <span class="bitacora-meta-label">🎓 Metodología</span>
+                        <span class="bitacora-meta-value">Scrum (Sprints de 2 semanas)</span>
+                    </div>
+                </div>
+
+                <h3>Objetivo del Proyecto</h3>
+                <p>
+                    Desarrollar un sistema web completo para la gestión de inventarios que permita a pequeñas y medianas empresas controlar sus productos, proveedores, movimientos de stock y generar reportes en tiempo real. El sistema debe ser intuitivo, seguro, escalable y cumplir con altos estándares de calidad de software.
+                </p>
+
+                <h3>Alcance</h3>
+                <ul class="bitacora-lista">
+                    <li>Módulo de autenticación y gestión de usuarios con diferentes roles</li>
+                    <li>CRUD completo de productos con categorización y búsqueda avanzada</li>
+                    <li>Gestión de proveedores y órdenes de compra</li>
+                    <li>Control de entrada y salida de productos con trazabilidad</li>
+                    <li>Dashboard con indicadores y reportes en tiempo real</li>
+                    <li>Sistema de alertas para stock mínimo</li>
+                    <li>API RESTful documentada con Swagger</li>
+                    <li>Aplicación frontend responsive con React</li>
+                </ul>
+            </div>
+
+            <!-- ENTRADAS DE BITÁCORA -->
+            <div class="section">
+                <h2>Entradas de Bitácora</h2>
+
+                <!-- ENTRADA 1 -->
+                <div class="bitacora-entry">
+                    <div class="bitacora-header">
+                        <div class="bitacora-numero">📌 Entrada #001</div>
+                        <div class="bitacora-fecha">📅 01 de Noviembre, 2025</div>
+                    </div>
+                    
+                    <div class="bitacora-meta">
+                        <div class="bitacora-meta-item">
+                            <span class="bitacora-meta-label">Fase del Proyecto</span>
+                            <span class="bitacora-meta-value">Planificación e Inicio</span>
+                        </div>
+                        <div class="bitacora-meta-item">
+                            <span class="bitacora-meta-label">Actividad Principal</span>
+                            <span class="bitacora-meta-value">Definición de Arquitectura y Configuración Inicial</span>
+                        </div>
+                        <div class="bitacora-meta-item">
+                            <span class="bitacora-meta-label">Estado</span>
+                            <span class="status-badge status-completado">✓ Completado</span>
+                        </div>
+                        <div class="bitacora-meta-item">
+                            <span class="bitacora-meta-label">Tiempo Invertido</span>
+                            <span class="bitacora-meta-value">8 horas</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bitacora-contenido">
+                        <h4>📊 Actividades Realizadas</h4>
+                        <ul class="bitacora-lista">
+                            <li>Análisis de requerimientos funcionales y no funcionales con el cliente ficticio</li>
+                            <li>Definición de arquitectura del sistema: Backend RESTful con Spring Boot + Frontend SPA con React</li>
+                            <li>Selección de tecnologías: Java 17, Spring Boot 3.1, React 18, PostgreSQL 15</li>
+                            <li>Creación del repositorio en GitHub con estructura de ramas (main, develop, feature/*)</li>
+                            <li>Configuración del proyecto backend con Spring Initializr (dependencias: Web, JPA, Security, Validation)</li>
+                            <li>Configuración del proyecto frontend con Create React App y dependencias (Axios, React Router, Material-UI)</li>
+                            <li>Configuración de base de datos PostgreSQL en entorno local</li>
+                            <li>Implementación de estructura de carpetas siguiendo principios de Clean Architecture</li>
+                        </ul>
+
+                        <h4>💡 Datos e Ideas Registradas</h4>
+                        <ul class="bitacora-lista">
+                            <li><strong>Arquitectura en capas:</strong> Controller → Service → Repository para mantener separación de responsabilidades</li>
+                            <li><strong>Seguridad:</strong> Implementar JWT para autenticación stateless y permitir escalabilidad</li>
+                            <li><strong>Documentación:</strong> Integrar Swagger/OpenAPI desde el inicio para documentación automática de API</li>
+                            <li><strong>Testing:</strong> Aplicar TDD con JUnit 5 y Mockito para pruebas unitarias</li>
+                            <li><strong>Versionamiento:</strong> Seguir GitFlow para manejo de ramas y versionado semántico (SemVer)</li>
+                        </ul>
+
+                        <div class="logros-box">
+                            <h4>✅ Resultados y Avances</h4>
+                            <ul class="bitacora-lista">
+                                <li>Repositorio Git inicializado con README completo y gitignore configurado</li>
+                                <li>Estructura base del backend funcionando con endpoints de prueba (/health, /api/v1)</li>
+                                <li>Estructura base del frontend con navegación básica implementada</li>
+                                <li>Base de datos creada con esquema inicial (tablas: users, roles, products, categories)</li>
+                                <li>Conexión exitosa entre backend y base de datos validada</li>
+                            </ul>
+                        </div>
+
+                        <div class="observaciones-box">
+                            <h4>👁️ Observaciones</h4>
+                            <p>
+                                La decisión de usar arquitectura en capas facilitará el testing y mantenimiento futuro. Spring Boot 3 requiere Java 17 mínimo, lo cual puede ser una limitación en algunos entornos de producción legacy, pero proporciona mejoras significativas de rendimiento. La integración de Material-UI desde el inicio agilizará el desarrollo del frontend con componentes profesionales.
+                            </p>
+                        </div>
+
+                        <div class="obstaculos-box">
+                            <h4>🚧 Obstáculos Encontrados</h4>
+                            <ul class="bitacora-lista">
+                                <li><strong>Problema:</strong> Conflicto de versiones entre Spring Boot 3.1 y algunas dependencias de terceros</li>
+                                <li><strong>Solución:</strong> Actualización de dependencias a versiones compatibles consultando Spring Boot Release Notes</li>
+                                <li><strong>Tiempo perdido:</strong> 1.5 horas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ENTRADA 2 -->
+                <div class="bitacora-entry">
+                    <div class="bitacora-header">
+                        <div class="bitacora-numero">📌 Entrada #002</div>
+                        <div class="bitacora-fecha">📅 03 de Noviembre, 2025</div>
+                    </div>
+                    
+                    <div class="bitacora-meta">
+                        <div class="bitacora-meta-item">
+                            <span class="bitacora-meta-label">Fase del Proyecto</span>
+                            <span class="bitacora-meta-value">Desarrollo - Sprint 1</span>
+                        </div>
+                        <div class="bitacora-meta-item">
+                            <span class="bitacora-meta-label">Actividad Principal</span>
+                            <span class="bitacora-meta-value">Módulo de Autenticación</span>
+                        </div>
+                        <div class="bitacora-meta-item">
+                            <span class="bitacora-meta-label">Estado</span>
+                            <span class="status-badge status-completado">✓ Completado</span>
+                        </div>
+                        <div class="bitacora-meta-item">
+                            <span class="bitacora-meta-label">Tiempo Invertido</span>
+                            <span class="bitacora-meta-value">12 horas</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bitacora-contenido">
+                        <h4>📊 Actividades Realizadas</h4>
+                        <ul class="bitacora-lista">
+                            <li>Diseño del modelo de datos para autenticación (Users, Roles, Permissions)</li>
+                            <li>Implementación de entidades JPA con relaciones ManyToMany para usuarios y roles</li>
+                            <li>Configuración de Spring Security con JWT para autenticación stateless</li>
+                            <li>Desarrollo de endpoints: /api/auth/register, /api/auth/login, /api/auth/refresh</li>
+                            <li>Implementación de PasswordEncoder con BCrypt para cifrado de contraseñas</li>
+                            <li>Creación de filtros personalizados para validación de tokens JWT</li>
+                            <li>Desarrollo de servicio de generación y validación de tokens con expiración configurable</li>
+                            <li>Implementación de manejo global de excepciones con @ControllerAdvice</li>
+                            <li>Desarrollo de DTOs para requests y responses (LoginRequest, RegisterRequest, AuthResponse)</li>
+                        </ul>
+
+                        <h4>🧪 Pruebas Realizadas</h4>
+                        <ul class="bitacora-lista">
+                            <li><strong>Prueba unitaria:</strong> Validación de generación de tokens JWT - ✓ Pasó</li>
+                            <li><strong>Prueba unitaria:</strong> Verificación de expiración de tokens - ✓ Pasó</li>
+                            <li><strong>Prueba unitaria:</strong> Cifrado y validación de contraseñas con BCrypt - ✓ Pasó</li>
+                            <li><strong>Prueba de integración:</strong> Registro de nuevo usuario - ✓ Pasó</li>
+                            <li><strong>Prueba de integración:</strong> Login con credenciales correctas - ✓ Pasó</li>
+                            <li><strong>Prueba de integración:</strong> Login con credenciales incorrectas (debe fallar) - ✓ Pasó</li>
+                            <li><strong>Prueba de integración:</strong> Acceso a endpoint protegido sin token (debe retornar 401) - ✓ Pasó</li>
+                            <li><strong>Prueba de integración:</strong> Acceso a endpoint protegido con token válido - ✓ Pasó</li>
+                            <li><strong>Cobertura de código:</strong> 89% en capa de servicio de autenticación</li>
+                        </ul>
+
+                        <div class="logros-box">
+                            <h4>✅ Resultados y Avances</h4>
+                            <ul class="bitacora-lista">
+                                <li>Sistema de autenticación completo y funcional con JWT</li>
+                                <li>8 pruebas unitarias y de integración implementadas con éxito (100% pasadas)</li>
+                                <li>Documentación de API generada automáticamente con Swagger</li>
+                                <li>Implementación de rate limiting básico para prevenir ataques de fuerza bruta</li>
+                                <li>Logs estructurados implementados para auditoría de accesos</li>
+                            </ul>
+                        </div>
+
+                        <div class="observaciones-box">
+                            <h4>👁️ Observaciones</h4>
+                            <p>
+                                La implementación de JWT permite escalabilidad horizontal ya que no requiere sesiones en servidor. Se configuró tiempo de expiración de 24 horas para access tokens y 7 días para refresh tokens. Es importante considerar implementar blacklist de tokens para casos de logout forzado. La separación entre AuthController y SecurityConfig mantiene el
